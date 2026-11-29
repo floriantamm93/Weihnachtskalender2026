@@ -81,7 +81,9 @@ function renderDoorContent(item) {
     container.append(letter);
     $('door-text').hidden = true;
   }
-  if (type === 'photo') appendPhoto(container, item.image);
+  if (type === 'photo') {
+    for (const photo of item.photos || [item.image]) appendPhoto(container, photo);
+  }
   if (type === 'voucher') {
     const voucher = element('section', 'voucher');
     voucher.append(element('p', 'eyebrow', 'DEIN GUTSCHEIN'));

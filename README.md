@@ -1,6 +1,6 @@
 # Chantals Adventskalender
 
-Statische Website für Dezember 2026 mit verschlüsselten Inhalten. Türchen 1–6 sowie die Sound-Türchen 7 und 11 sind zum Befüllen vorbereitet. Die übrigen Türchen enthalten allgemeine Platzhalter.
+Statische Website für Dezember 2026 mit verschlüsselten Inhalten. Türchen 1–7, 9, 11, 13, 18 und 22 sind zum Befüllen vorbereitet. Die übrigen Türchen enthalten allgemeine Platzhalter.
 
 ## Inhalte ergänzen
 
@@ -9,13 +9,13 @@ Bearbeite `content.local.json` im Projektordner. Die Datei wurde bereits mit den
 | Tag | Ansicht | Felder zum Befüllen |
 | --- | --- | --- |
 | 1 | Brief | `greeting`, `text`, `signature` |
-| 2 | Foto-Erinnerung | `text`, `image.src`, `image.alt`, `image.caption` |
+| 2 | Foto-Erinnerungen | `text`, je Bild in `photos`: `src`, `alt`, `caption` |
 | 3 | Filmabend-Gutschein | `text`, `voucher.headline`, `voucher.details`, `voucher.note` |
-| 4 | Persönlicher Brief | `greeting`, `text`, `signature` |
-| 5 | Quiz mit drei Fragen | `questions`, `completionText` |
+| 4 | Sprachnachricht mit Spieluhr | `text`, `audio.src`, `audio.title` |
+| 5, 9, 13, 18, 22 | Persönliche Gutscheine | `text`, `voucher.headline`, `voucher.details`, `voucher.note` |
 | 6 | Galerie mit fünf Bildern | `text`, fünf Einträge in `photos` |
 | 7 | Song mit Spieluhr | `text`, `audio.src`, `audio.title` |
-| 11 | Sprachnachricht mit Spieluhr | `text`, `audio.src`, `audio.title` |
+| 11 | Persönlicher Brief | `greeting`, `text`, `signature` |
 
 `title` ist jeweils die Überschrift im geöffneten Türchen. Eckige Klammern in den Texten markieren Stellen zum Ersetzen. Für Absätze innerhalb eines JSON-Textes `\n\n` verwenden. Die Nummern `day` von 1 bis 24 beibehalten.
 
@@ -23,11 +23,13 @@ Bearbeite `content.local.json` im Projektordner. Die Datei wurde bereits mit den
 
 Lege Bilder in `private-media/` ab. Unterstützt werden JPG, PNG, GIF und WebP. Trage bei `src` den Dateinamen relativ zu diesem Ordner ein, beispielsweise `erinnerung.jpg` oder `nikolaus/bild-1.jpg`. `alt` beschreibt das Bild, `caption` erscheint darunter. Eine leere Zeichenfolge bei `src` zeigt einen Platzhalter.
 
+Türchen 2 zeigt die Bilder aus `photos` in der eingetragenen Reihenfolge untereinander. Weitere Bilder können als zusätzliche Objekte ergänzt werden. Eine leere `caption` blendet die Bildunterschrift aus. Die bisherige Einzelbild-Form mit `image` bleibt unterstützt.
+
 Die Galerie hat genau fünf Bildplätze. Jedes Bild lässt sich einzeln aufdecken und verbergen. Beim Schließen des Türchens werden alle wieder verborgen.
 
 ### Spieluhren und Sounds
 
-Für Türchen 7 und 11 eine MP3-, WAV-, OGG- oder M4A-Datei in `private-media/` ablegen. In `audio.src` den relativen Dateinamen eintragen, beispielsweise `song.mp3` oder `sprachnachricht.m4a`. `audio.title` ist der Titel beim Abspielen. Ein leeres `src` lässt die Spieluhr mit Platzhalter ausprobieren. MP3 eignet sich gut für kompakte Dateien und breite Browserunterstützung.
+Für Türchen 4 und 7 eine MP3-, WAV-, OGG- oder M4A-Datei in `private-media/` ablegen. In `audio.src` den relativen Dateinamen eintragen, beispielsweise `song.mp3` oder `sprachnachricht.m4a`. `audio.title` ist der Titel beim Abspielen. Ein leeres `src` lässt die Spieluhr mit Platzhalter ausprobieren. MP3 eignet sich gut für kompakte Dateien und breite Browserunterstützung.
 
 Zehn Klicks auf die Spieluhr starten den Sound. Jeder Klick dreht ausschließlich den Schlüssel. Die benötigte Klickzahl und der Fortschritt werden in der Oberfläche verborgen. Enter und Leertaste funktionieren ebenfalls. Danach stehen Pause, Lautstärke und Fortschritt im Audioplayer zur Verfügung. Falls der Browser den automatischen Start verhindert, lässt sich die Wiedergabe dort manuell starten. Beim Schließen stoppt der Sound. Jedes erneute Öffnen beginnt bei null Umdrehungen.
 
@@ -66,6 +68,12 @@ npm run preview
 Das Repository veröffentlicht den Branch `codex/adventskalender` aus dem Stammordner. Nach dem Bauen die aktualisierten Website-Dateien committen und pushen. Die fertige Website steht außerdem in `dist/` zur Verfügung.
 
 `content.local.json` und `private-media/` sind durch `.gitignore` ausgeschlossen. Persönliche Inhalte gehören in diese lokalen Dateien. `content.example.json` wird als öffentliche Vorlage versioniert.
+
+## Verschlüsselung prüfen
+
+Mit `npm test` wird der vollständige Build mit temporären Bild- und Audiodateien geprüft. Der Test bestätigt, dass persönliche Texte, Medienbytes, Dateinamen und Passwort in den öffentlichen Inhaltsdateien ausschließlich verschlüsselt vorliegen. Er prüft außerdem die korrekte Entschlüsselung sowie die Zurückweisung eines falschen Passworts und veränderter verschlüsselter Daten.
+
+Die Originale bleiben in `private-media/`, deine Texte und Dateiverweise in `content.local.json`. Beide Pfade und der lokale Visual-Studio-Ordner `.vs/` sind von Git ausgeschlossen. Das Spieluhrmotiv ist als öffentliches Gestaltungselement in `assets/` abgelegt.
 
 ## Verschlüsselung und Verhalten
 

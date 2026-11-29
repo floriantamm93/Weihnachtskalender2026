@@ -12,11 +12,23 @@
     "type": "photo",
     "title": "Weißt du noch?",
     "text": "[Hier eure gemeinsame Erinnerung und das kleine Detail eintragen, das dir im Gedächtnis geblieben ist.]",
-    "image": {
-      "src": "",
-      "alt": "Ein gemeinsamer Moment mit Chantal",
-      "caption": "[Ort oder Datum eurer Erinnerung]"
-    }
+    "photos": [
+      {
+        "src": "",
+        "alt": "Bild 1 für Chantal",
+        "caption": ""
+      },
+      {
+        "src": "",
+        "alt": "Bild 2 für Chantal",
+        "caption": ""
+      },
+      {
+        "src": "",
+        "alt": "Bild 3 für Chantal",
+        "caption": ""
+      }
+    ]
   },
   {
     "day": 3,
@@ -35,50 +47,26 @@
   },
   {
     "day": 4,
-    "type": "letter",
-    "title": "Mein Lieblingsdetail an dir",
-    "text": "[Welche kleine Eigenheit von Chantal findest du besonders süß? Erzähle hier von einer passenden Erinnerung.]",
-    "greeting": "Weißt du, was ich an dir liebe?",
-    "signature": "♡"
+    "type": "audio",
+    "title": "Eine Nachricht nur für dich",
+    "text": "[Hier eine persönliche Einleitung zu deiner Sprachnachricht ergänzen.]",
+    "audio": {
+      "src": "",
+      "title": "Eine Sprachnachricht von mir"
+    }
   },
   {
     "day": 5,
-    "type": "quiz",
-    "title": "Das offizielle Chantal-Quiz",
-    "text": "Drei Fragen über uns. Mal sehen, woran du dich erinnerst …",
-    "questions": [
-      {
-        "question": "[Hier Frage 1 über euch eintragen]",
-        "answers": [
-          "[Antwort A]",
-          "[Antwort B]",
-          "[Eine absurde Antwort]"
-        ],
-        "correctAnswer": 0,
-        "explanation": "[Hier die Auflösung, einen Insider oder eine kleine Überraschung ergänzen.]"
-      },
-      {
-        "question": "[Hier Frage 2 über euch eintragen]",
-        "answers": [
-          "[Antwort A]",
-          "[Antwort B]",
-          "[Eine absurde Antwort]"
-        ],
-        "correctAnswer": 0,
-        "explanation": "[Hier die Auflösung, einen Insider oder eine kleine Überraschung ergänzen.]"
-      },
-      {
-        "question": "[Hier Frage 3 über euch eintragen]",
-        "answers": [
-          "[Antwort A]",
-          "[Antwort B]",
-          "[Eine absurde Antwort]"
-        ],
-        "correctAnswer": 0,
-        "explanation": "[Hier die Auflösung, einen Insider oder eine kleine Überraschung ergänzen.]"
-      }
-    ],
-    "completionText": "[Hier deine Nachricht nach dem Quiz eintragen.]"
+    "type": "voucher",
+    "title": "[Titel deines Gutscheins]",
+    "text": "[Deine persönliche Einleitung]",
+    "voucher": {
+      "headline": "[Gutscheinüberschrift]",
+      "details": [
+        "[Was dein Gutschein beinhaltet]"
+      ],
+      "note": "[Hinweis zum Einlösen]"
+    }
   },
   {
     "day": 6,
@@ -131,9 +119,16 @@
   },
   {
     "day": 9,
-    "type": "text",
-    "title": "Hier wächst eine kleine Überraschung",
-    "text": "Dieses Türchen wird noch mit Liebe gefüllt. Bald wartet hier etwas ganz Persönliches auf dich, Chantal. ♡"
+    "type": "voucher",
+    "title": "[Titel deines Gutscheins]",
+    "text": "[Deine persönliche Einleitung]",
+    "voucher": {
+      "headline": "[Gutscheinüberschrift]",
+      "details": [
+        "[Was dein Gutschein beinhaltet]"
+      ],
+      "note": "[Hinweis zum Einlösen]"
+    }
   },
   {
     "day": 10,
@@ -143,13 +138,11 @@
   },
   {
     "day": 11,
-    "type": "audio",
-    "title": "Eine Nachricht nur für dich",
-    "text": "[Hier eine persönliche Einleitung zu deiner Sprachnachricht ergänzen.]",
-    "audio": {
-      "src": "",
-      "title": "Eine Sprachnachricht von mir"
-    }
+    "type": "letter",
+    "title": "Mein Lieblingsdetail an dir",
+    "text": "[Welche kleine Eigenheit von Chantal findest du besonders süß? Erzähle hier von einer passenden Erinnerung.]",
+    "greeting": "Weißt du, was ich an dir liebe?",
+    "signature": "♡"
   },
   {
     "day": 12,
@@ -159,9 +152,16 @@
   },
   {
     "day": 13,
-    "type": "text",
-    "title": "Hier wächst eine kleine Überraschung",
-    "text": "Dieses Türchen wird noch mit Liebe gefüllt. Bald wartet hier etwas ganz Persönliches auf dich, Chantal. ♡"
+    "type": "voucher",
+    "title": "[Titel deines Gutscheins]",
+    "text": "[Deine persönliche Einleitung]",
+    "voucher": {
+      "headline": "[Gutscheinüberschrift]",
+      "details": [
+        "[Was dein Gutschein beinhaltet]"
+      ],
+      "note": "[Hinweis zum Einlösen]"
+    }
   },
   {
     "day": 14,
@@ -189,9 +189,16 @@
   },
   {
     "day": 18,
-    "type": "text",
-    "title": "Hier wächst eine kleine Überraschung",
-    "text": "Dieses Türchen wird noch mit Liebe gefüllt. Bald wartet hier etwas ganz Persönliches auf dich, Chantal. ♡"
+    "type": "voucher",
+    "title": "[Titel deines Gutscheins]",
+    "text": "[Deine persönliche Einleitung]",
+    "voucher": {
+      "headline": "[Gutscheinüberschrift]",
+      "details": [
+        "[Was dein Gutschein beinhaltet]"
+      ],
+      "note": "[Hinweis zum Einlösen]"
+    }
   },
   {
     "day": 19,
@@ -213,9 +220,16 @@
   },
   {
     "day": 22,
-    "type": "text",
-    "title": "Hier wächst eine kleine Überraschung",
-    "text": "Dieses Türchen wird noch mit Liebe gefüllt. Bald wartet hier etwas ganz Persönliches auf dich, Chantal. ♡"
+    "type": "voucher",
+    "title": "[Titel deines Gutscheins]",
+    "text": "[Deine persönliche Einleitung]",
+    "voucher": {
+      "headline": "[Gutscheinüberschrift]",
+      "details": [
+        "[Was dein Gutschein beinhaltet]"
+      ],
+      "note": "[Hinweis zum Einlösen]"
+    }
   },
   {
     "day": 23,

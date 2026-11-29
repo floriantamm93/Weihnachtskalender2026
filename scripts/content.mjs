@@ -1,10 +1,39 @@
 import {readFile, realpath} from 'node:fs/promises';
 import path from 'node:path';
 
+/**
+ * @typedef {{src: string, alt: string, caption: string}} PhotoContent
+ * @typedef {{src: string, title: string}} AudioContent
+ * @typedef {{headline: string, details: string[], note: string}} VoucherContent
+ * @typedef {{question: string, answers: string[], correctAnswer: number, explanation: string}} QuizQuestion
+ * @typedef {Object} CalendarDoor
+ * @property {number} day
+ * @property {string} [type]
+ * @property {string} title
+ * @property {string} text
+ * @property {string} [greeting]
+ * @property {string} [signature]
+ * @property {AudioContent} [audio]
+ * @property {PhotoContent} [image]
+ * @property {PhotoContent[]} [photos]
+ * @property {VoucherContent} [voucher]
+ * @property {QuizQuestion[]} [questions]
+ * @property {string} [completionText]
+ */
+
 const types = new Set(['text', 'letter', 'photo', 'voucher', 'quiz', 'gallery', 'audio']);
+/**
+ * @param {unknown} value
+ * @param {string} label
+ * @returns {asserts value is string}
+ */
 function requireText(value, label) {
   if (typeof value !== 'string') throw new Error(label + ' muss ein Text sein.');
 }
+/**
+ * @param {string} source
+ * @param {string} mediaRoot
+ */
 async function readPrivateMedia(source, mediaRoot) {
   const root = await realpath(mediaRoot);
   const file = await realpath(path.resolve(mediaRoot, source));
@@ -15,6 +44,11 @@ async function readPrivateMedia(source, mediaRoot) {
   const bytes = await readFile(file);
   return bytes;
 }
+/**
+ * @param {AudioContent | undefined} audio
+ * @param {string} mediaRoot
+ * @returns {Promise<AudioContent>}
+ */
 async function prepareAudio(audio, mediaRoot) {
   if (!audio || typeof audio !== 'object') throw new Error('Audio benötigt src und title.');
   requireText(audio.src, 'Audio src');
@@ -31,6 +65,11 @@ async function prepareAudio(audio, mediaRoot) {
   return {src:'data:' + mime + ';base64,' + bytes.toString('base64'), title:audio.title};
 }
 
+/**
+ * @param {PhotoContent | undefined} photo
+ * @param {string} imageRoot
+ * @returns {Promise<PhotoContent>}
+ */
 async function preparePhoto(photo, imageRoot) {
   if (!photo || typeof photo !== 'object') throw new Error('Für jedes Foto wird ein Objekt mit src, alt und caption benötigt.');
   requireText(photo.src, 'Foto src');
@@ -46,11 +85,17 @@ async function preparePhoto(photo, imageRoot) {
   if (!mime) throw new Error('Unterstützte Bildformate sind JPG, PNG, GIF und WebP.');
   return {src:'data:' + mime + ';base64,' + bytes.toString('base64'), alt:photo.alt, caption:photo.caption};
 }
+/**
+ * @param {CalendarDoor[]} content
+ * @param {string} [imageRoot]
+ * @returns {Promise<CalendarDoor[]>}
+ */
 export async function prepareContent(content, imageRoot = path.resolve('private-media')) {
   if (!Array.isArray(content) || content.length !== 24 ||
       new Set(content.map(item => item?.day)).size !== 24) {
     throw new Error('Es werden genau 24 unterschiedliche Türchen benötigt.');
   }
+  /** @type {CalendarDoor[]} */
   const result = [];
   for (const item of content) {
     if (!item || !Number.isInteger(item.day) || item.day < 1 || item.day > 24) throw new Error('Türchennummern müssen zwischen 1 und 24 liegen.');
@@ -58,6 +103,7 @@ export async function prepareContent(content, imageRoot = path.resolve('private-
     if (!types.has(type)) throw new Error('Unbekannter Inhaltstyp in Türchen ' + item.day);
     requireText(item.title, 'Türchen ' + item.day + ' title');
     requireText(item.text, 'Türchen ' + item.day + ' text');
+    /** @type {CalendarDoor} */
     const door = {day:item.day, type, title:item.title, text:item.text};
     if (type === 'letter') {
       requireText(item.greeting, 'greeting');
@@ -66,7 +112,15 @@ export async function prepareContent(content, imageRoot = path.resolve('private-
       door.signature = item.signature;
     }
     if (type === 'audio') door.audio = await prepareAudio(item.audio, imageRoot);
-    if (type === 'photo') door.image = await preparePhoto(item.image, imageRoot);
+    if (type === 'photo') {
+      if (item.photos !== undefined) {
+        if (!Array.isArray(item.photos) || item.photos.length === 0) throw new Error('Die Fotoansicht benötigt mindestens ein Bild.');
+        door.photos = [];
+        for (const photo of item.photos) door.photos.push(await preparePhoto(photo, imageRoot));
+      } else {
+        door.image = await preparePhoto(item.image, imageRoot);
+      }
+    }
     if (type === 'gallery') {
       if (!Array.isArray(item.photos) || item.photos.length !== 5) throw new Error('Die Galerie benötigt genau fünf Fotos.');
       door.photos = [];

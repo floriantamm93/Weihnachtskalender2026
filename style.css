@@ -35,6 +35,7 @@ dialog{max-width:480px;width:calc(100% - 32px);padding:48px 36px 32px;border:1px
 .letter-body, .quiz-completion, .voucher-note { white-space: pre-wrap; }
 .letter-signature { text-align: right; font-style: italic; margin-bottom: 0; }
 .memory-photo { margin: 0; }
+.memory-photo + .memory-photo { margin-top: 28px; }
 .memory-photo img {
   display: block;
   width: 100%;
