@@ -41,6 +41,10 @@ Jede der drei Quizfragen hat eine `question`, eine Liste `answers`, eine `correc
 
 Das Quiz startet bei jedem Öffnen neu. Der Gutschein zeigt deine Konditionen an. Einen Termin oder die Einlösung könnt ihr persönlich vereinbaren.
 
+## Kalender-Dekoration
+
+Die öffentlichen Dekobilder liegen in `assets/decor/` und werden beim Bauen nach `dist/assets/decor/` kopiert. `lantern-lit.png` ist die leuchtende Laterne oben links; `lantern-unlit.png` wird für die anderen drei Ecken verwendet. `jack.jpg` und `jack-and-sally.jpg` erscheinen seitlich in Rahmen. Auf kleinen Bildschirmen stehen die Figuren oberhalb des Kalenders. Die Dekoration wird erst nach dem Entsperren angezeigt. Änderungen ausschließlich am Layout benötigen keine neue Verschlüsselung; `index.html`, `style.css` und die geänderten Dekobilder auch in `dist/` aktualisieren.
+
 ## Bauen
 
 Nach Änderungen an Texten, Bildern oder Audiodateien den Kalender mit dem vereinbarten Passwort neu bauen. Node.js wird benötigt, zusätzliche Pakete sind nicht erforderlich.

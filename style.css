@@ -155,3 +155,63 @@ dialog{max-width:480px;width:calc(100% - 32px);padding:48px 36px 32px;border:1px
 @media (max-width: 560px) {
   .wind-button { width: min(100%, 260px); }
 }
+
+/* Dekoration erscheint nur am geöffneten Kalender. */
+#calendar { position: relative; }
+.calendar-decor { pointer-events: none; user-select: none; }
+.corner-lantern {
+  position: fixed;
+  width: clamp(70px, 7vw, 125px);
+  height: min(27vh, 280px);
+  z-index: 1;
+}
+.corner-lantern img { position: absolute; left: -50%; width: 200%; height: 100%; object-fit: contain; }
+.lantern-top-left, .lantern-bottom-left { left: clamp(14px, 3vw, 68px); }
+.lantern-top-right, .lantern-bottom-right { right: clamp(14px, 3vw, 68px); }
+.lantern-top-left, .lantern-top-right { top: 14px; }
+.lantern-bottom-left, .lantern-bottom-right { bottom: 14px; }
+.corner-lantern.is-lit::before {
+  content: ""; position: absolute; inset: 30% -45% -10%;
+  background: radial-gradient(ellipse, #efb65328, transparent 70%);
+  animation: lantern-glow 4s ease-in-out infinite alternate;
+}
+.character-portrait {
+  position: fixed; top: 50%; transform: translateY(-50%);
+  width: clamp(110px, 13vw, 230px);
+  padding: 7px; border: 1px solid #d5b97a88; border-radius: 50%;
+  background: linear-gradient(145deg, #ab9162, #284438 40%, #102f29 65%, #a28b60);
+  box-shadow: 0 12px 35px #061b1666, 0 0 0 5px #d5b97a0c;
+}
+.character-portrait img { display: block; width: 100%; height: auto; border-radius: 50%; }
+.portrait-left { left: clamp(12px, 2vw, 48px); }
+.portrait-right { right: clamp(12px, 2vw, 48px); }
+@keyframes lantern-glow { from { opacity: .6; } to { opacity: 1; } }
+@media (min-width: 901px) {
+  body:has(#calendar:not([hidden])) main,
+  body:has(#calendar:not([hidden])) .masthead { width: calc(100% - clamp(280px, 32vw, 600px)); }
+  body:has(#calendar:not([hidden])) .masthead { padding-inline: 20px; }
+}
+@media (min-width: 901px) and (max-width: 1300px) {
+  .calendar-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  main { padding-inline: 20px; }
+  .calendar-heading h1 { font-size: 3rem; }
+}
+@media (max-width: 900px) {
+  #calendar { padding-top: 195px; padding-bottom: 110px; }
+  .corner-lantern { position: absolute; width: 50px; height: 130px; }
+  .lantern-top-left, .lantern-bottom-left { left: 0; }
+  .lantern-top-right, .lantern-bottom-right { right: 0; }
+  .lantern-top-left, .lantern-top-right { top: 12px; }
+  .lantern-bottom-left, .lantern-bottom-right { bottom: 0; }
+  .character-portrait { position: absolute; top: 50px; width: 110px; transform: none; padding: 4px; }
+  .portrait-left { left: calc(50% - 122px); }
+  .portrait-right { right: calc(50% - 122px); }
+}
+@media (max-width: 400px) {
+  .character-portrait { width: 88px; top: 64px; }
+  .portrait-left { left: calc(50% - 96px); }
+  .portrait-right { right: calc(50% - 96px); }
+  .corner-lantern { width: 40px; height: 110px; }
+  #calendar { padding-top: 170px; }
+}
+@media (prefers-reduced-motion: reduce) { .corner-lantern.is-lit::before { animation: none; } }

@@ -64,8 +64,8 @@ test('Build encrypts texts, photos and audio without publishing private sources'
   }
   try {
     await mkdir(path.join(directory, 'private-media'));
-    await mkdir(path.join(directory, 'assets'));
-    for (const file of ['index.html', 'style.css', 'app.js', 'assets/gothic-music-box.png']) {
+    await mkdir(path.join(directory, 'assets/decor'), {recursive:true});
+    for (const file of ['index.html', 'style.css', 'app.js', 'assets/gothic-music-box.png', 'assets/decor/lantern-lit.png', 'assets/decor/lantern-unlit.png', 'assets/decor/jack.jpg', 'assets/decor/jack-and-sally.jpg']) {
       await copyFile(path.join(projectRoot, file), path.join(directory, file));
     }
     const input = JSON.parse(await readFile(path.join(projectRoot, 'content.example.json'), 'utf8'));
@@ -85,7 +85,8 @@ test('Build encrypts texts, photos and audio without publishing private sources'
     assert.equal(Buffer.from(bundle.iv, 'base64').length, 12);
     const outputFiles = await listFiles(path.join(directory, 'dist'));
     assert.deepEqual(outputFiles, [
-      '.nojekyll', 'app.js', 'assets/gothic-music-box.png',
+      '.nojekyll', 'app.js', 'assets/decor/jack-and-sally.jpg', 'assets/decor/jack.jpg',
+      'assets/decor/lantern-lit.png', 'assets/decor/lantern-unlit.png', 'assets/gothic-music-box.png',
       'calendar.enc.json', 'index.html', 'style.css'
     ]);
     for (const file of ['index.html', 'dist/index.html', 'dist/calendar.enc.json']) {

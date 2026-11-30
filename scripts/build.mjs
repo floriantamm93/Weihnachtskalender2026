@@ -30,5 +30,9 @@ await writeFile('index.html',html);
 for (const file of ['index.html','style.css','app.js']) await copyFile(file,'dist/' + file);
 await mkdir('dist/assets',{recursive:true});
 await copyFile('assets/gothic-music-box.png','dist/assets/gothic-music-box.png');
+await mkdir('dist/assets/decor',{recursive:true});
+for (const file of ['lantern-lit.png','lantern-unlit.png','jack.jpg','jack-and-sally.jpg']) {
+  await copyFile('assets/decor/' + file, 'dist/assets/decor/' + file);
+}
 await writeFile('dist/.nojekyll','');
 console.log('Kalender mit 24 verschlüsselten Türchen in dist erstellt.');
