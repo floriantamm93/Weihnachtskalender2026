@@ -16,14 +16,25 @@ try {
   if (Array.isArray(saved)) opened = new Set(saved.filter(day => Number.isInteger(day) && day >= 1 && day <= 24));
 } catch { /* Der Kalender funktioniert auch ohne lokalen Speicher. */ }
 const decode = value => Uint8Array.from(atob(value), char => char.charCodeAt(0));
-function berlinDate() {
-  return new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Berlin', year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date());
+function berlinDate(now = new Date()) {
+  return new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Berlin', year:'numeric', month:'2-digit', day:'2-digit'}).format(now);
+}
+// Die Adventslaternen folgen auch in der Türchen-Vorschau dem echten Berliner Datum.
+function updateLanterns(today = berlinDate()) {
+  for (const lantern of document.querySelectorAll('.corner-lantern[data-light-from]')) {
+    const lit = today >= lantern.dataset.lightFrom;
+    lantern.classList.toggle('is-lit', lit);
+    const image = lantern.querySelector('img');
+    const source = './assets/decor/lantern-' + (lit ? 'lit' : 'unlit') + '.png';
+    if (image.getAttribute('src') !== source) image.setAttribute('src', source);
+  }
 }
 function available(day) {
   return preview || berlinDate() >= '2026-12-' + String(day).padStart(2,'0');
 }
 function renderCalendar() {
   const today = berlinDate();
+  updateLanterns(today);
   const count = opened.size;
   $('calendar-status').textContent = today < '2026-12-01' && !preview ? 'Die Vorfreude beginnt. Am 1. Dezember geht’s los.' : count + ' von 24 kleinen Überraschungen entdeckt';
   $('preview-note').hidden = !preview;
@@ -354,13 +365,18 @@ $('close-dialog').addEventListener('click',closeDoor);
 $('back-calendar').addEventListener('click',closeDoor);
 $('door-dialog').addEventListener('click', event => { if (event.target === $('door-dialog') && (event.clientX < event.target.getBoundingClientRect().left || event.clientX > event.target.getBoundingClientRect().right || event.clientY < event.target.getBoundingClientRect().top || event.clientY > event.target.getBoundingClientRect().bottom)) closeDoor(); });
 let renderedDate = berlinDate();
-setInterval(() => {
+updateLanterns(renderedDate);
+function refreshCalendarDate() {
   const currentDate = berlinDate();
+  updateLanterns(currentDate);
   if (contents && !$('door-dialog').open && currentDate !== renderedDate) {
     renderedDate = currentDate;
     renderCalendar();
   }
-},60000);
-
+}
+setInterval(refreshCalendarDate, 60000);
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') refreshCalendarDate();
+});
 
 $('unlock').disabled = false;

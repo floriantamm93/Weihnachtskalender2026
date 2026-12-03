@@ -43,7 +43,7 @@ Das Quiz startet bei jedem Öffnen neu. Der Gutschein zeigt deine Konditionen an
 
 ## Kalender-Dekoration
 
-Die öffentlichen Dekobilder liegen in `assets/decor/` und werden beim Bauen nach `dist/assets/decor/` kopiert. `lantern-lit.png` ist die leuchtende Laterne oben links; `lantern-unlit.png` wird für die anderen drei Ecken verwendet. `jack.jpg` und `jack-and-sally.jpg` erscheinen seitlich in Rahmen. Auf kleinen Bildschirmen stehen die Figuren oberhalb des Kalenders. Die Dekoration wird erst nach dem Entsperren angezeigt. Änderungen ausschließlich am Layout benötigen keine neue Verschlüsselung; `index.html`, `style.css` und die geänderten Dekobilder auch in `dist/` aktualisieren.
+Die öffentlichen Dekobilder liegen in `assets/decor/` und werden beim Bauen nach `dist/assets/decor/` kopiert. Die Laternen wechseln automatisch von `lantern-unlit.png` auf `lantern-lit.png`: oben links ab 29. November, oben rechts ab 6. Dezember, unten links ab 13. Dezember und unten rechts ab 20. Dezember 2026. Einmal eingeschaltete Laternen bleiben an. Maßgeblich ist Europe/Berlin; auch in der Türchen-Vorschau gilt das echte Datum. Die Anzeige aktualisiert sich beim Öffnen, minütlich sowie bei Rückkehr zum Tab. `jack.jpg` und `jack-and-sally.jpg` erscheinen seitlich in Rahmen. Auf kleinen Bildschirmen stehen die Figuren oberhalb des Kalenders. Die Dekoration wird erst nach dem Entsperren angezeigt. Änderungen ausschließlich am Layout benötigen keine neue Verschlüsselung; `index.html`, `style.css` und die geänderten Dekobilder auch in `dist/` aktualisieren.
 
 ## Bauen
 
